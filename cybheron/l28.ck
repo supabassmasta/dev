@@ -2387,7 +2387,7 @@ spork ~ RING("1111 1111 1////F F////1", ":4 H/G"/*fmod*/, ":41/8"/*gmod*/,65/*k*
 spork ~ LOOPLAB();
 //LOOPLAB(); 
 
-//TRACK("refsong.wav_end_loop", 0*8*data.tick/*offset*/, 1*8*data.tick/*d*/,1/*loop*/,8*data.tick/*END sync*/,0,1.3);
+//TRACK("refsong.wav_end_loop", 0*8*data.tick/*offset*/, 1*8*data.tick/*d*/,1/*loop*/,8*data.tick/*END sync*/,0,1.0);
 
 // LOOP
 /********************************************************/

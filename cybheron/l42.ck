@@ -2151,19 +2151,22 @@ fun void EFFECT5   (){
   stmix.receive(mixer + 5); stmix $ ST @=> ST @ last; 
 
   STFREEFILTERX stfreeresx0; RES_XFACTORY stfreeresx0_fact;
-  stfreeresx0.connect(last $ ST , stfreeresx0_fact, 3 /* Q */, 1 /* order */, 1 /* channels */ , 1::ms /* period */ ); stfreeresx0 $ ST @=>  last; 
+  stfreeresx0.connect(last $ ST , stfreeresx0_fact, 2 /* Q */, 2 /* order */, 1 /* channels */ , 1::ms /* period */ ); stfreeresx0 $ ST @=>  last; 
   SinOsc sin0 => OFFSET ofs0  => stfreeresx0.freq; // CONNECT THIS
   0.1 => sin0.freq;
   189* 10.0 => sin0.gain;
 
-  540 * 10. => ofs0.offset;
+  377 * 10. => ofs0.offset;
   1.0 => ofs0.gain;
 
 
   TriOsc tri0 =>  ofs0;
   0.13 => tri0.freq;
-  1733.0 => tri0.gain;
+  173.0 => tri0.gain;
   0.5 => tri0.width;
+
+  STFILTERX stlpfx0; LPF_XFACTORY stlpfx0_fact;
+  stlpfx0.connect(last $ ST ,  stlpfx0_fact, 50* 100.0 /* freq */ , 1.0 /* Q */ , 2 /* order */, 1 /* channels */ );       stlpfx0 $ ST @=>  last;  
 
   STAUTOPAN autopan;
   autopan.connect(last $ ST, .9 /* span 0..1 */, data.tick * 8 / 1 /* period */, 0.95 /* phase 0..1 */ );       autopan $ ST @=>  last; 
@@ -2535,18 +2538,79 @@ fun void  BWRAMP1  (){
    (8*8-1)*data.tick =>  w.wait; 
 
 }
+fun void  LOOP_MENTAL_2x8  (int n){ 
+  for (0 => int i; i < n ; i++) {
+    spork ~ SYNTFROG ("{c{c{c *4 321" , 2::ms, 8* data.tick, 5, 6.4);
+    1 * 8 * data.tick => w.wait;
+    spork ~ SYNTFROG ("{c{c *4 321" , 2::ms, 8* data.tick, 5, 6.4);
+    1 * 8 * data.tick => w.wait;
+  }
+} 
+
+fun void  LOOP_MENTAL_FROGS_8x8  (){ 
+    spork ~ SYNTFROG ("{c{c{c *4 " + RAND.seq("321",8) , 2::ms, 8* data.tick, 5, 6.4);
+    1 * 8 * data.tick => w.wait;
+    spork ~ SYNTFROG (" *8 " + RAND.seq("8/1_,F/1_,__,__,__,__,__,__,__,__,f/8_,1/8_,F//1,1//F,B//8",32) , 2::ms, 8* data.tick, 5, 6.4);
+    1 * 8 * data.tick => w.wait;
+    spork ~ SYNTFROG ("{c{c *4 " + RAND.seq("321",8) , 2::ms, 8* data.tick, 5, 6.4);
+    1 * 8 * data.tick => w.wait;
+    spork ~ SYNTFROG ("{c *4 " + RAND.seq("8/1_,F/1_,__,__,__,__,__,__,__,__,f/8_,1/8_,F//1,1//F,B//8",16) , 2::ms, 8* data.tick, 5, 6.4);
+    1 * 8 * data.tick => w.wait;
+
+    spork ~ SYNTFROG ("{c *4 " + RAND.seq("321",8) , 2::ms, 8* data.tick, 5, 6.4);
+    1 * 8 * data.tick => w.wait;
+    spork ~ SYNTFROG ("{c{c{c *4 " + RAND.seq("8/1_,F/1_,__,__,__,__,__,__,__,__,f/8_,1/8_,F//1,1//F,B//8",16) , 2::ms, 8* data.tick, 5, 6.4);
+    1 * 8 * data.tick => w.wait;
+    spork ~ SYNTFROG ("{c *4 " + RAND.seq("123",8) , 2::ms, 8* data.tick, 5, 6.4);
+    1 * 8 * data.tick => w.wait;
+    spork ~ SYNTFROG ("{c *4 " + RAND.seq("8/1_,F/1_,__,__,__,__,__,__,__,__,f/8_,1/8_,F//1,1//F,B//8",16) , 2::ms, 8* data.tick, 5, 6.4);
+    1 * 8 * data.tick => w.wait;
+} 
+
+
+
 fun void  LOOPLAB  (){ 
   while(1) {
-    spork ~KICK("*4      k___   k___   k___   k___   k___   k___   k___  ____  ",0,1.);
-    spork ~ BASS0HF("*4  __ __  __ __ !1!1__ !1!1__ __  __ __  __ !3!2__ ____    ",0,1.);
-    spork ~ BASS0(" *4   __!1 1 __!5 5 __!1!1 __!1!1 __!2 2 __!2 2 __!1_  !3!2!1!0   ",0,1.);
-    spork ~  BASS0_ATTACK ("*4     __a_ __a_ aaaa aaaa __a_ __a_ aaaa aaaa  ", 0.7 /* rate */,0, .16 /* g */); 
-    1 * 8 * data.tick => w.wait;
     spork ~KICK("*4      k_k_   k___         k_k_   __k__   kk_k *2 kkkk kkkk *2 kkkk kkkk kkkk kkkk *2 kkkk k_kk kk__ kkkk  kk__ kkkk k_kk kkkk *2 -4-4 kkkk kkkk :2 kkkk",0,1.);
+//    spork ~KICK("*4      k___   k___         k_k_   k_k__   kkkk *2 kkkk kkkk *2 kkkk kkkk kkkk kkkk *2 kkkk kkkk kkkk kkkk  kkkk kkkk kkkk kkkk ",0,1.);
 //    spork ~ BASS0HF("*4  __ __  __ __ !1!1__ !1!1__ __  __ __  __ !1!2__ !1!1__    ",0,1.);
 //    spork ~ BASS0(" *4   __!1 1 __!0 0 __!1!1 __!1!1 __!1 1 __!1 1 __!3_  __!1!1   ",0,1.);
 //    spork ~  BASS0_ATTACK ("*4     __a_ __a_ aaaa aaaa __a_ __a_ aaaa aaaa  ", 0.7 /* rate */,0, .16 /* g */); 
-    1 * 8 * data.tick => w.wait;
+    2 * 8 * data.tick => w.wait;
+
+//    spork ~ SYNTFROG ("{c{c{c *4 " + RAND.seq("321",8) , 2::ms, 8* data.tick, 5, 6.4);
+//    1 * 8 * data.tick => w.wait;
+//    spork ~ SYNTFROG ("{c{c *4 " + RAND.seq("321",8) , 2::ms, 8* data.tick, 5, 6.4);
+//    1 * 8 * data.tick => w.wait;
+//    spork ~   LOOP_MENTAL_2x8 (1); 
+//    2 * 8 * data.tick => w.wait;
+//     spork ~ SYNTFROG ("{c{c{c *4 " + RAND.seq("321",8) , 2::ms, 8* data.tick, 5, 6.4);
+//     1 * 8 * data.tick => w.wait;
+//     spork ~ SYNTFROG (" *8 " + RAND.seq("8/1_,F/1_,__,__,__,__,__,__,__,__,f/8_,1/8_,F//1,1//F,B//8",32) , 2::ms, 8* data.tick, 5, 6.4);
+//     1 * 8 * data.tick => w.wait;
+//     spork ~ SYNTFROG ("{c{c *4 " + RAND.seq("321",8) , 2::ms, 8* data.tick, 5, 6.4);
+//     1 * 8 * data.tick => w.wait;
+//     spork ~ SYNTFROG ("{c *4 " + RAND.seq("8/1_,F/1_,__,__,__,__,__,__,__,__,f/8_,1/8_,F//1,1//F,B//8",16) , 2::ms, 8* data.tick, 5, 6.4);
+//     1 * 8 * data.tick => w.wait;
+//     spork ~ SYNTFROG ("{c *4 " + RAND.seq("321",8) , 2::ms, 8* data.tick, 5, 6.4);
+//     1 * 8 * data.tick => w.wait;
+//     spork ~ SYNTFROG ("{c{c{c *4 " + RAND.seq("8/1_,F/1_,__,__,__,__,__,__,__,__,f/8_,1/8_,F//1,1//F,B//8",16) , 2::ms, 8* data.tick, 5, 6.4);
+//     1 * 8 * data.tick => w.wait;
+//     spork ~ SYNTFROG ("{c *4 " + RAND.seq("123",8) , 2::ms, 8* data.tick, 5, 6.4);
+//     1 * 8 * data.tick => w.wait;
+//     spork ~ SYNTFROG ("{c *4 " + RAND.seq("8/1_,F/1_,__,__,__,__,__,__,__,__,f/8_,1/8_,F//1,1//F,B//8",16) , 2::ms, 8* data.tick, 5, 6.4);
+//     1 * 8 * data.tick => w.wait;
+
+//    spork ~KICK("*4      k___   k___   k___   k___   k___   k___   k___  ____  ",0,1.);
+//    spork ~ BASS0HF("*4  __ __  __ __ !1!1__ !1!1__ __  __ __  __ !3!2__ ____    ",0,1.);
+//    spork ~ BASS0(" *4   __!1 1 __!5 5 __!1!1 __!1!1 __!2 2 __!2 2 __!1_  !3!2!1!0   ",0,1.);
+//    spork ~  BASS0_ATTACK ("*4     __a_ __a_ aaaa aaaa __a_ __a_ aaaa aaaa  ", 0.7 /* rate */,0, .16 /* g */); 
+//    1 * 8 * data.tick => w.wait;
+//    spork ~KICK("*4      k_k_   k___         k_k_   __k__   kk_k *2 kkkk kkkk *2 kkkk kkkk kkkk kkkk *2 kkkk k_kk kk__ kkkk  kk__ kkkk k_kk kkkk *2 -4-4 kkkk kkkk :2 kkkk",0,1.);
+//    spork ~ BASS0HF("*4  __ __  __ __ !1!1__ !1!1__ __  __ __  __ !1!2__ !1!1__    ",0,1.);
+//    spork ~ BASS0(" *4   __!1 1 __!0 0 __!1!1 __!1!1 __!1 1 __!1 1 __!3_  __!1!1   ",0,1.);
+//    spork ~  BASS0_ATTACK ("*4     __a_ __a_ aaaa aaaa __a_ __a_ aaaa aaaa  ", 0.7 /* rate */,0, .16 /* g */); 
+//    1 * 8 * data.tick => w.wait;
 //spork  ~ BEAT1_8x8();
 //8*8*data.tick =>  w.wait; 
 //1*data.tick =>  w.wait; 
@@ -2857,7 +2921,7 @@ fun void  LOOPLAB  (){
 //spork ~ LOOPLAB();
 //LOOPLAB(); 
 
-//TRACK("refsong.wav_end_loop", 0*8*data.tick/*offset*/, 1*8*data.tick/*d*/,1/*loop*/,8*data.tick/*END sync*/,0,1.3);
+//TRACK("l42.wav", 5*8*8*data.tick/*offset*/, 8*8*data.tick/*d*/,1/*loop*/,8*data.tick/*END sync*/,0,1.0);
 
 // LOOP
 /********************************************************/
@@ -2897,6 +2961,23 @@ if (rectrack.play_or_rec() ) {
     spork ~ RING(":8 H//f", ":8 A//Z"/*fmod*/, ":8 D//f"/*gmod*/,70/*k*/,16*data.tick, 2,.30);
     2*8*data.tick =>  w.wait; 
     
+    spork ~   LOOP_MENTAL_FROGS_8x8 (); 
+    spork ~   LOOP_TRIBAL (); 
+    spork ~ LOOP_HH (); 
+    spork ~ BEAT0_8x8();
+    6*8*data.tick =>  w.wait; 
+//    spork ~ RING(":8 H//f", ":8 H//B"/*fmod*/, ":8 1//f"/*gmod*/,67/*k*/,16*data.tick, 2,.3);
+    2*8*data.tick =>  w.wait; 
+
+    spork ~   BWRAMP0 (); 
+    spork ~   LOOP_MENTAL_FROGS_8x8 (); 
+    spork ~   LOOP_TRIBAL_m2 (); 
+    spork ~ LOOP_HH_m2 (); 
+    spork ~ BEAT1_8x8();
+    6*8*data.tick =>  w.wait; 
+    spork ~ RING(":8 H//f", ":8 A//Z"/*fmod*/, ":8 D//f"/*gmod*/,70/*k*/,16*data.tick, 2,.30);
+    2*8*data.tick =>  w.wait; 
+
     spork ~   LOOP_MODU (); 
     spork ~   LOOP_ALARM (); 
     spork ~   LOOP_TRIBAL (); 
@@ -2907,6 +2988,17 @@ if (rectrack.play_or_rec() ) {
 spork ~ RING(":8 H//f", ":8 H//5"/*fmod*/, ":8 f//m"/*gmod*/,68/*k*/,16*data.tick, 2,.30);
     2*8*data.tick =>  w.wait; 
 
+    spork ~   LOOP_TRIBAL (); 
+    spork ~ LOOP_HH (); 
+    spork ~ LOOP_SNR (); 
+    spork ~ BEAT0_8x8();
+    spork ~ SYNTGLIDE("*4 }c 
+       7465 6543 5432 4321   4321 0ABA 5342 4312 1232 1358 7654 3201
+       7468 6543 B432 43f1   4321 0A56 B342 4319 1232 1351 7654 3978
+       " /* seq */, 2985 /* Serum00 synt */, 19 * 100 /* lpf_f */, 5::ms /* glide dur */,8*8*data.tick,1,.28);
+    8*8*data.tick =>  w.wait; 
+
+    spork ~   LOOP_MENTAL_FROGS_8x8 (); 
     spork ~ LOOP_HH_m2 (); 
     spork ~ LOOP_SNR_m2 (); 
     spork ~ BEAT2_8x8();
