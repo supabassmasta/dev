@@ -9,7 +9,7 @@
 /// PLAY OR REC /////////////////
 RECTRACK rectrack; "l33.wav"=>rectrack.name_main; 0=>rectrack.compute_mode; 0=>rectrack.rec_mode;8*data.tick=>rectrack.main_extra_time;8*data.tick=>rectrack.end_loop_extra_time;
 // w.the_end.sync_dur=>rectrack.play_end_sync;  // use the same end sync as in the track
-rectrack.cruise(12/*pad_nb, no page*/,3.5*data.tick/*offset*/);
+rectrack.cruise(12/*pad_nb, no page*/,0.0*data.tick/*offset*/);
 if (rectrack.play_or_rec() ) {
   //////////////////////////////////
 
