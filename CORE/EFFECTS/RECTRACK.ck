@@ -15,7 +15,6 @@ public class RECTRACK {
   STREC strecend;
 
   ST stmain;
-  0 => int cruise_on;
   0::ms => dur cruise_delay;
   0 => int cruise_pad;
 
@@ -57,7 +56,7 @@ public class RECTRACK {
         // WAIT end loop to finish
         buf_end_loop_0.length() - end_loop_extra_time =>  w.wait;
 
-        if ( cruise_on ){
+        if ( data.cruise ){
             // On cruise, play end loop only once
             1 => data.next;
         }
@@ -66,9 +65,11 @@ public class RECTRACK {
       // END
       SndBuf2 buf_end_0; name_main+"_end" => buf_end_0.read; buf_end_0.samples() => buf_end_0.pos; buf_end_0.chan(0) => stout.outl; buf_end_0.chan(1) => stout.outr;
       0 => buf_end_0.pos;
-      if ( cruise_on ){
+      if ( data.cruise ){
+        <<<"------------------- CRUISE ----------------------">>>;
+
         cruise_delay => w.wait;
-        HW.launchpad.virtual_key_on_only(cruise_pad); 
+        HW.launchpad.virtual_key_on(cruise_pad); 
       }
       // Cruise or not, let end wav play
       buf_end_0.length() =>  w.wait;
@@ -135,7 +136,6 @@ public class RECTRACK {
 
   // Cruise mode only available when song is in play mode (already rec)
   fun void cruise (int pad, dur d) {
-    1 => cruise_on;
     d => cruise_delay;
     pad => cruise_pad;
   }

@@ -36,6 +36,7 @@ public class data {
 
 // loop updater
   static int next;
+  static int cruise;
 
 }
 
@@ -61,6 +62,7 @@ Event bar3[8] @=> data.break_ev;
 0 => data.page_manager_start_page;
 
 0 => data.next;
+0 => data.cruise;
 
 while(1) 1000::ms => now;
 

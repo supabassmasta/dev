@@ -1981,7 +1981,7 @@ fun void  TRACK  (string name,  dur offset, dur d, int loop, dur es, int tomix, 
 <<<"SCALE: ", data.scale.my_string>>>;
 
 SYNC sy;
-sy.sync(8 * data.tick);
+sy.sync(1 * data.tick);
 //sy.sync(16 * data.tick , -8 * data.tick /* offset */); 
 
 WAIT w;
@@ -2402,8 +2402,9 @@ while(0) { /********************************************************/
 }  
 
 /// PLAY OR REC /////////////////
-RECTRACK rectrack; "lref.wav"=>rectrack.name_main; 1=>rectrack.compute_mode; 0=>rectrack.rec_mode;8*data.tick=>rectrack.main_extra_time;8*data.tick=>rectrack.end_loop_extra_time;
+RECTRACK rectrack; "lref.wav"=>rectrack.name_main; 0=>rectrack.compute_mode; 1=>rectrack.rec_mode;8*data.tick=>rectrack.main_extra_time;8*data.tick=>rectrack.end_loop_extra_time;
  w.the_end.sync_dur=>rectrack.play_end_sync;
+rectrack.cruise(11/*pad_nb, no page*/,3.5*data.tick/*offset*/);
 if (rectrack.play_or_rec() ) {
   //////////////////////////////////
 
