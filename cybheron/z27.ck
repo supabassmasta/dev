@@ -14,6 +14,7 @@ sy.sync(1 * data.tick);
 
 /// PLAY OR REC /////////////////
 RECTRACK rectrack; "l40.wav"=>rectrack.name_main; 0=>rectrack.compute_mode; 0=>rectrack.rec_mode;8*data.tick=>rectrack.main_extra_time;8*data.tick=>rectrack.end_loop_extra_time;
+rectrack.cruise(28/*pad_nb, no page*/,3.5*data.tick/*offset*/);
 // w.the_end.sync_dur=>rectrack.play_end_sync;  // use the same end sync as in the track
 if (rectrack.play_or_rec() ) {
   //////////////////////////////////

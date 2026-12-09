@@ -69,7 +69,7 @@ public class RECTRACK {
         <<<"------------------- CRUISE ----------------------">>>;
 
         cruise_delay => w.wait;
-        HW.launchpad.virtual_key_on(cruise_pad); 
+        HW.launchpad.virtual_key_on_only(cruise_pad); 
       }
       // Cruise or not, let end wav play
       buf_end_0.length() =>  w.wait;
