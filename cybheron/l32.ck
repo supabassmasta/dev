@@ -2088,6 +2088,32 @@ if (recseq.play_or_rec() ) {
 } 
 if (! MISC.file_exist( "l32_BEAT1.wav")) BEAT1();
 
+ fun void BEAT2   (){ 
+
+  spork ~ BEAT0x8  (8, 1/*add_a_last_Kick*/, 4 /*remove_last_beats*/);
+  8*8 * data.tick => w.wait;
+
+  spork ~   TRANCEHHx8 (8, 4); 
+  spork ~ BEAT0x8  (8, 1/*add_a_last_Kick*/, 4 /*remove_last_beats*/);
+  8*8 * data.tick => w.wait;
+  spork ~ ERAMPLPF (10/*mixin*/,8*8*data.tick,":8:8 j/a"/*gseq*/,":8:8 f/s"/*lpfseq*/,3/*lpforder*/,1,1.2);
+  spork ~   ACID ("*8 }c   5_1_3_1_ 1_0_1_1_  3_1_1_1_ -3 8_ +3 1_1_5_  ", 1230, ":2 F/ff///F" /*target_f*/, ":2 1//88///1" /*base_f*/, ":8:2 1/33/1" /*target_q*/, 8*8*data.tick , 10, .1);
+   spork ~   TRANCEHHx8 (8, 4); 
+  spork ~ BEAT0x8  (8, 1/*add_a_last_Kick*/, 4 /*remove_last_beats*/);
+  8*8 * data.tick => w.wait;
+  spork ~ ERAMPLPF (10/*mixin*/,8*8*data.tick,":8:8 j/a"/*gseq*/,":8:8 f/s"/*lpfseq*/,3/*lpforder*/,1,1.2);
+  spork ~   ACID ("*8 }c   5_1_3_1_ 1_0_1_1_  3_1_1_1_ -3 8_ +3 1_1_5_  ", 1232, ":2 F/ff///F" /*target_f*/, ":2 1//88///1" /*base_f*/, ":8:2 1/33/1" /*target_q*/, 8*8*data.tick , 10, .1);  
+ spork ~   TRANCESNRHHx8 (8, 4); 
+  spork ~ BEAT0x8  (8, 1/*add_a_last_Kick*/, 4 /*remove_last_beats*/);
+  8*8 * data.tick => w.wait;
+  spork ~ ERAMPLPF (10/*mixin*/,8*8*data.tick,":8:8 j/8"/*gseq*/,":8:8 f/q"/*lpfseq*/,3/*lpforder*/,1,0.9);
+  spork ~   ACID ("*8 }c   5_1_3_1_ 1_0_1_1_  3_1_1_1_ -3 8_ +3 1_1_5_ ", 1233, ":2 F/ff///F" /*target_f*/, ":2 1//88///1" /*base_f*/, ":8:2 1/33/1" /*target_q*/, 8*8*data.tick , 10, .1);  
+  spork ~   TRANCESNRHHx8 (8, 0); 
+  spork ~ BEAT0x8  (8, 1/*add_a_last_Kick*/, 0 /*remove_last_beats*/);
+  8*8 * data.tick => w.wait;
+
+} 
+
 fun void SAWx64   (int n){ 
 1::second / Std.mtof(data.ref_note) => dur comb_dur;
 for (0 => int i; i <       n; i++) {
@@ -2472,7 +2498,7 @@ for (0 => int j; j <  5     ; j++) {
 
 
 spork ~ SAWx64   (5);
-BEAT1();
+BEAT2();
 
     //// STOP REC ///////////////////////////////
     rectrack.stop_rec_end_loop();

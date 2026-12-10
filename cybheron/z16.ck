@@ -1,6 +1,6 @@
 // PLAY ONLY, REC in l13
 
-<<<" oooooooooooooooo Z12 ooooooooooooooooo  ">>>;
+<<<" oooooooooooooooo Z16 ooooooooooooooooo  ">>>;
 
 // SYNC on previous BPM
 SYNC sy;

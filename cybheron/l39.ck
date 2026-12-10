@@ -2801,10 +2801,11 @@ spork ~   PONG ();
   ///////////////////
 
   //  !!!!!! put end here  !!!!!!
-   spork ~KICK("*4             k___    ____",0,1.);
-    spork ~ RING(" 1", ":4 H/II/G"/*fmod*/, ":41//f"/*gmod*/,66/*k*/,8*data.tick, 2,.8);
-    spork ~ SLIDENOISE(300/*fstart*/,4000/*fstop*/,8*data.tick/*dur*/,.5/*width*/,1,.14);  
-    2*8 * data.tick =>  w.wait; 
+//   spork ~KICK("*4             k___    ____",0,1.);
+//    spork ~ RING(" 1", ":4 H/II/G"/*fmod*/, ":41//f"/*gmod*/,66/*k*/,8*data.tick, 2,.8);
+//    spork ~ SLIDENOISE(300/*fstart*/,4000/*fstop*/,8*data.tick/*dur*/,.5/*width*/,1,.14);  
+//    2*8 * data.tick =>  w.wait; 
+    1 * data.tick =>  w.wait; 
 
   //// STOP REC ///////////
   rectrack.stop_rec_end(); 
